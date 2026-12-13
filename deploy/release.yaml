@@ -4,7 +4,7 @@ environment: production
 image:
   registry: ghcr.io
   repository: des0ksiribonukleotid/fastapi-docker-lab
-  tag: sha-acd4ffc0b42c9139bd53a1ee8a6848296f25cbbb
+  tag: sha-2e7e4900b6507c3faf2f245c02ed3c72a23aedcf
 
 container:
   port: 8000
