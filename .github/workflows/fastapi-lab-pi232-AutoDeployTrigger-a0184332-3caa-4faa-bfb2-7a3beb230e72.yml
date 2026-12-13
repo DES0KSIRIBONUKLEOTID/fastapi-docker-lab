@@ -1,18 +1,10 @@
 name: Trigger auto deployment for fastapi-lab-pi232
 
-# When this action will be executed
+# Azure subscription is canceled (lab 4), so automatic deploy on push is turned off.
+# The workflow can still be started manually.
 on:
-  # Automatically trigger it when detected changes in repo
-  push:
-    branches: 
-      [ main ]
-    paths:
-    - '**'
-    - '.github/workflows/fastapi-lab-pi232-AutoDeployTrigger-a0184332-3caa-4faa-bfb2-7a3beb230e72.yml'
-
-  # Allow manual trigger 
   workflow_dispatch:
-      
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -38,8 +30,3 @@ jobs:
           containerAppName: fastapi-lab-pi232
           resourceGroup: rg-fastapi-lab
           imageToBuild: ca77e2536f46acr.azurecr.io/fastapi-lab-pi232:${{ github.sha }}
-          
-            
-
-     
-
