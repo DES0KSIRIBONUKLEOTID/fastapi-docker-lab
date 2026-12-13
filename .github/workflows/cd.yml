@@ -100,6 +100,14 @@ jobs:
             --max-instances 2 \
             --set-env-vars APP_ENV=google,STUDENT_GROUP=PI-232 \
             --quiet
+          # After a manual canary/rollback the traffic is pinned to a fixed revision,
+          # so a new revision would get 0%. Route production traffic to it explicitly.
+          gcloud run services update-traffic "$SERVICE" \
+            --region "$REGION" \
+            --to-latest \
+            --quiet
+          gcloud run services describe "$SERVICE" --region "$REGION" \
+            --format='value(status.traffic[0].revisionName,status.traffic[0].percent)'
 
       # Виконується тільки для Azure Container Apps
       - name: Authenticate to Azure (OIDC)
