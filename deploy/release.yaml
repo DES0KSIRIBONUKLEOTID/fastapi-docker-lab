@@ -12,6 +12,8 @@ container:
 health:
   path: /health
 
+# Canary stages are a reference plan: traffic is shifted manually in Cloud Run
+# (Manage traffic); FastAPI CD does not promote stages automatically.
 strategy:
   type: canary
   stages: [0, 10, 50, 100]

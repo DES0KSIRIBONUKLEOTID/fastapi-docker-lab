@@ -30,6 +30,9 @@ jobs:
       image: ${{ steps.image.outputs.image }}
       image_path: ${{ steps.image.outputs.image_path }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Validate tag and create image URL
         id: image
         env:
@@ -39,6 +42,12 @@ jobs:
         run: |
           if [[ ! "$TAG" =~ ^sha-[0-9a-f]{40}$ ]]; then
             echo "Error: expected sha- followed by 40 lowercase hex characters"
+            exit 1
+          fi
+          # Desired state from Git: only the tag reviewed in deploy/release.yaml may be deployed
+          EXPECTED=$(awk '/^image:/{f=1} f && $1=="tag:"{print $2; exit}' deploy/release.yaml)
+          if [[ "$TAG" != "$EXPECTED" ]]; then
+            echo "Error: image_tag $TAG does not match deploy/release.yaml ($EXPECTED)"
             exit 1
           fi
           REPOSITORY=$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')
