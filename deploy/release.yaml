@@ -1,0 +1,37 @@
+app: fastapi-lab
+environment: production
+
+image:
+  registry: ghcr.io
+  repository: des0ksiribonukleotid/fastapi-docker-lab
+  tag: sha-acd4ffc0b42c9139bd53a1ee8a6848296f25cbbb
+
+container:
+  port: 8000
+
+health:
+  path: /health
+
+strategy:
+  type: canary
+  stages: [0, 10, 50, 100]
+
+# Готові конфігурації для двох варіантів лабораторної:
+platforms:
+  google_cloud_run:
+    region: europe-west1
+    resources:
+      cpu: "1"
+      memory: 512Mi
+    scaling:
+      min_instances: 0
+      max_instances: 2
+
+  azure_container_apps:
+    region: polandcentral
+    resources:
+      cpu: 0.5
+      memory: 1Gi
+    scaling:
+      min_replicas: 0
+      max_replicas: 2
